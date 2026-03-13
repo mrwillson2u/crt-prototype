@@ -1,0 +1,116 @@
+{
+  "project_name": "Retro CRT Terminal",
+  "design_philosophy": {
+    "theme": "Retro-Futurism / Cyberpunk",
+    "core_concept": "Hyper-realistic 1980s CRT Monitor Simulation",
+    "emotional_tone": "Nostalgic, Technical, Raw, Hacker-chic",
+    "visual_style": "Monochrome Phosphor Green, Scanlines, Analog Distortion, High Contrast"
+  },
+  "typography": {
+    "font_family": {
+      "primary": "\"VT323\", monospace",
+      "fallback": "\"Courier New\", Courier, monospace"
+    },
+    "scale": {
+      "base": "18px",
+      "h1": "24px",
+      "h2": "20px"
+    },
+    "attributes": {
+      "line_height": "1.2",
+      "letter_spacing": "1px",
+      "text_transform": "uppercase"
+    },
+    "instructions": "Import 'VT323' from Google Fonts. All text must be monospace to preserve ASCII art alignment."
+  },
+  "colors": {
+    "palette": {
+      "background": "#000000",
+      "screen_bg": "#0a0a0a",
+      "primary_text": "#33ff33",
+      "dim_text": "#1a801a",
+      "scanline": "rgba(18, 16, 16, 0.5)",
+      "bezel": "#111111"
+    },
+    "gradients": {
+      "screen_glow": "radial-gradient(circle, rgba(51, 255, 51, 0.1) 0%, rgba(0, 0, 0, 1) 90%)",
+      "vignette": "radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.6) 100%)"
+    }
+  },
+  "layout": {
+    "structure": "Single Page Application",
+    "container": "Full-viewport height (100vh) and width (100vw), centered content",
+    "grid_system": "CSS Flexbox/Grid for centering the monitor 'screen'",
+    "z_index_layers": {
+      "base": "0 - Screen Container",
+      "content": "10 - ASCII and Text",
+      "effects": "20 - Scanlines, Vignette, Flicker Overlay",
+      "glass": "30 - Screen Reflection/Glare"
+    }
+  },
+  "components": [
+    {
+      "name": "CRTScreen",
+      "description": "The main container acting as the monitor glass. Applies the barrel distortion and curvature.",
+      "implementation": "Use a CSS container with fixed aspect ratio or full screen. Apply SVG filter for barrel distortion.",
+      "path": "/app/frontend/src/components/CRTScreen.js"
+    },
+    {
+      "name": "ScanlineOverlay",
+      "description": "Layer simulating horizontal electron beam scanlines.",
+      "implementation": "Pointer-events-none div with repeating linear-gradient background.",
+      "path": "/app/frontend/src/components/effects/ScanlineOverlay.js"
+    },
+    {
+      "name": "TerminalContent",
+      "description": "The actual text and ASCII art content.",
+      "implementation": "Pre-formatted text (<pre>) for ASCII art to maintain spacing.",
+      "path": "/app/frontend/src/components/TerminalContent.js"
+    }
+  ],
+  "visual_enhancers": {
+    "text_glow": {
+      "css_rule": "text-shadow: 0 0 5px #33ff33, 0 0 10px #33ff33;"
+    },
+    "flicker": {
+      "animation": "flicker 0.15s infinite",
+      "keyframes": "@keyframes flicker { 0% { opacity: 0.97; } 50% { opacity: 1; } 100% { opacity: 0.98; } }"
+    },
+    "chromatic_aberration": {
+      "description": "Slight RGB split at edges",
+      "css_rule": "text-shadow: 2px 0 rgba(255,0,0,0.5), -2px 0 rgba(0,0,255,0.5), 0 0 5px #33ff33;"
+    },
+    "scanlines": {
+      "css_rule": "background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 2px, 3px 100%;"
+    },
+    "barrel_distortion": {
+      "svg_filter": "<filter id='distortionFilter'><feDistortionMap xChannelSelector='R' yChannelSelector='G' scale='20' in='SourceGraphic'/></filter>"
+    }
+  },
+  "assets": {
+    "image_urls": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=VT323&display=swap"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALLATION: No new npm packages needed. Use standard React and pure CSS.",
+    "2. SETUP: Add the 'VT323' font link to public/index.html head.",
+    "3. STRUCTURE: Create a 'CRTScreen' component that wraps everything. This component should apply the SVG filter for distortion.",
+    "4. ASCII ART: Use a <pre> tag for the ASCII art face and name. Hardcode the content as shown in the reference.",
+    "5. ANIMATION: Add a blinking cursor animation at the end of the text.",
+    "6. FLICKER: Add a subtle infinite flicker animation to the entire screen container.",
+    "7. CSS: Use specific hex codes provided. Do not use generic 'green'.",
+    "8. TESTING: Add 'data-testid' to the main screen container ('crt-screen') and the text content area ('terminal-content').",
+    "9. RESPONSIVE: Ensure text wraps or scales down on smaller screens, but keep the CRT aspect ratio if possible, or fill screen on mobile.",
+    "10. SVG FILTER: Define the SVG filter in the HTML (likely in App.js or index.html hidden) and reference it in CSS via 'filter: url(#distortionFilter)'."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic outputs. Avoid this. Make it look truly retro.",
+    "Do not use dark colors as gradients, use solid deep blacks.",
+    "Don't make generic centered layouts. This is a terminal, it respects grid character alignment.",
+    "Every interaction needs micro-animations - cursor blinking is mandatory.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, scanlines: separates good from extraordinary."
+  ]
+}
