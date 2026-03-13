@@ -30,13 +30,14 @@
   /* Darker aged grey — beveled depth: bright outer edges → dark near screen */
   background:
     radial-gradient(
-      ellipse 68% 62% at 50% 48%,
-      #383634 0%,
-      #434140 20%,
-      #504e4a 40%,
-      #5e5b56 60%,
-      #6a6762 80%,
-      #767370 100%
+      ellipse 65% 58% at 50% 48%,
+      #1a1918 0%,
+      #252422 15%,
+      #333130 35%,
+      #484644 55%,
+      #5e5b58 75%,
+      #706d6a 90%,
+      #7a7774 100%
     );
 
   /* 3D plastic housing */
