@@ -28,16 +28,16 @@
   align-items: stretch;
   justify-content: stretch;
 
-  /* Darker aged beige with top-lit bevel gradient */
+  /* Darker aged grey — weathered 80s computer plastic */
   background:
     /* Primary bevel: lighter top-left → darker bottom-right */
     linear-gradient(
       168deg,
-      #a89878 0%,
-      #9a8a6e 18%,
-      #8e7e62 45%,
-      #847458 70%,
-      #7a6c50 100%
+      #9a9590 0%,
+      #8a8580 18%,
+      #7d7872 45%,
+      #706b65 70%,
+      #65605a 100%
     );
 
   /* 3D plastic housing */
@@ -83,22 +83,22 @@
       rgba(0, 0, 0, 0.012) 4px,
       rgba(0, 0, 0, 0.012) 5px
     ),
-    /* Yellowed aging patch — top left */
+    /* Yellowed aging patch — slight warm discoloration */
     radial-gradient(
       ellipse at 25% 15%,
-      rgba(160, 140, 80, 0.08) 0%,
+      rgba(140, 130, 110, 0.06) 0%,
       transparent 45%
     ),
     /* Darker wear — bottom right */
     radial-gradient(
       ellipse at 78% 82%,
-      rgba(40, 30, 15, 0.07) 0%,
+      rgba(30, 28, 25, 0.07) 0%,
       transparent 40%
     ),
     /* Slight grime near screen edges */
     radial-gradient(
       ellipse at 50% 50%,
-      rgba(30, 25, 15, 0.04) 30%,
+      rgba(25, 24, 22, 0.04) 30%,
       transparent 65%
     );
 }
