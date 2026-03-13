@@ -33,11 +33,11 @@
     /* Primary bevel: lighter top-left → darker bottom-right */
     linear-gradient(
       168deg,
-      #9a9590 0%,
-      #8a8580 18%,
-      #7d7872 45%,
-      #706b65 70%,
-      #65605a 100%
+      #706d68 0%,
+      #636058 18%,
+      #58554e 45%,
+      #4e4b44 70%,
+      #454240 100%
     );
 
   /* 3D plastic housing */
