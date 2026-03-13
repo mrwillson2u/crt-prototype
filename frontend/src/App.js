@@ -1,54 +1,67 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const TERMINAL_CONTENT = String.raw`       ╔╓╓▔▔╖╖
+     ╔╔ ╽║║║╽║║║         ___      _ _         __    __ _ _ _
+    ╢ ║║╜╽ ╽  ╽╖║       / __\___ | (_)_ __   / / /\ \ (_) | |___  ___  _ __
+   ╢ ║╽         ╽      / /  / _ \| | | '_ \  \ \/  \/ / | | / __|/ _ \| '_ \
+    ║╽  ▁▁   ▁▁  ║    / /__| (_) | | | | | |  \  /\  /| | | \__ \ (_) | | | |
+  ╢╢║║▔(▗▁)◠(▗▁)║     \____/\___/|_|_|_| |_|   \/  \/ |_|_|_|___/\___/|_| |_|
+  ║ ╽╜     ┚     ╽
+   ╽     ◟__    ╽   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  ╜ ║╽ ╲  __◞       ┃       I build things that work in the real world        ┃
+ _╽║╜_      ▕____   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+╱  ╜  ╲     ╱    ╲
+       ▔▔▔▔▔
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
+   Equal parts software, soldergng iron, and creative problem solving. Bridging
+                          the gaps betwen bits and atoms.`;
+
+const FOOTER_CONTENT = String.raw`                                         │
+                                         ▼`;
+
+function CRTScreen() {
+  const [powerOn, setPowerOn] = useState(false);
 
   useEffect(() => {
-    helloWorldApi();
+    const timer = setTimeout(() => setPowerOn(true), 200);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="crt-monitor" data-testid="crt-monitor">
+      <div className={`crt-screen ${powerOn ? "powered-on" : "powered-off"}`} data-testid="crt-screen">
+        {/* Scanline overlay */}
+        <div className="scanlines" data-testid="scanlines"></div>
+
+        {/* Vignette overlay */}
+        <div className="vignette"></div>
+
+        {/* Screen content */}
+        <div className="terminal-content" data-testid="terminal-content">
+          <pre className="terminal-text">{TERMINAL_CONTENT}</pre>
+
+          <div className="terminal-spacer"></div>
+
+          <pre className="terminal-text terminal-footer">{FOOTER_CONTENT}</pre>
+
+          <div className="cursor-line">
+            <span className="cursor-block" data-testid="cursor-block"></span>
+          </div>
+        </div>
+
+        {/* Screen reflection / glare */}
+        <div className="screen-reflection"></div>
+
+        {/* RGB sub-pixel overlay */}
+        <div className="rgb-overlay"></div>
+      </div>
     </div>
   );
-};
+}
 
 function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
-  );
+  return <CRTScreen />;
 }
 
 export default App;
