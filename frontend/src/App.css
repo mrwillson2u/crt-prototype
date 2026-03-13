@@ -27,20 +27,20 @@
   align-items: stretch;
   justify-content: stretch;
 
-  /* Darker base grey — the outset-style shadows will lighten the outer edges */
-  background: #3a3836;
+  /* Dark base grey — light shadows brighten outer edges */
+  background: #222120;
 
   /* 3D beveled frame: lighter outer edges, darker toward screen */
   box-shadow:
-    /* Outer edge lightening — simulates light hitting the raised frame edges */
-    inset 0 0 60px 15px rgba(180, 175, 170, 0.35),
-    inset 0 0 30px 8px rgba(160, 155, 150, 0.25),
-    inset 0 0 15px 4px rgba(140, 135, 130, 0.2),
+    /* Outer edge lightening */
+    inset 0 0 60px 15px rgba(160, 155, 150, 0.3),
+    inset 0 0 30px 8px rgba(140, 135, 130, 0.2),
+    inset 0 0 15px 4px rgba(120, 115, 110, 0.15),
     /* Top edge bright highlight */
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
-    inset 0 3px 8px 0 rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 3px 8px 0 rgba(255, 255, 255, 0.08),
     /* Left edge highlight */
-    inset 1px 0 0 0 rgba(255, 255, 255, 0.15),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.1),
     /* Bottom edge dark */
     inset 0 -1px 0 0 rgba(0, 0, 0, 0.3),
     inset 0 -3px 6px 0 rgba(0, 0, 0, 0.12),
