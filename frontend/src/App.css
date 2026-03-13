@@ -27,16 +27,16 @@
   align-items: stretch;
   justify-content: stretch;
 
-  /* Darker aged grey — weathered 80s computer plastic */
+  /* Darker aged grey — beveled depth: bright outer edges → dark near screen */
   background:
-    /* Primary bevel: lighter top-left → darker bottom-right */
-    linear-gradient(
-      168deg,
-      #706d68 0%,
-      #636058 18%,
-      #58554e 45%,
-      #4e4b44 70%,
-      #454240 100%
+    radial-gradient(
+      ellipse 68% 62% at 50% 48%,
+      #383634 0%,
+      #434140 20%,
+      #504e4a 40%,
+      #5e5b56 60%,
+      #6a6762 80%,
+      #767370 100%
     );
 
   /* 3D plastic housing */
