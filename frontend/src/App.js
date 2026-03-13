@@ -30,31 +30,43 @@ function CRTScreen() {
 
   return (
     <div className="crt-monitor" data-testid="crt-monitor">
-      <div className={`crt-screen ${powerOn ? "powered-on" : "powered-off"}`} data-testid="crt-screen">
-        {/* Scanline overlay */}
-        <div className="scanlines" data-testid="scanlines"></div>
+      {/* Physical monitor housing */}
+      <div className="monitor-body" data-testid="monitor-body">
+        {/* Curved inner bezel edge */}
+        <div className="bezel-inner-curve"></div>
 
-        {/* Vignette overlay */}
-        <div className="vignette"></div>
+        {/* The glass screen */}
+        <div className={`crt-screen ${powerOn ? "powered-on" : "powered-off"}`} data-testid="crt-screen">
+          {/* Scanline overlay */}
+          <div className="scanlines" data-testid="scanlines"></div>
 
-        {/* Screen content */}
-        <div className="terminal-content" data-testid="terminal-content">
-          <pre className="terminal-text">{TERMINAL_CONTENT}</pre>
+          {/* Vignette overlay */}
+          <div className="vignette"></div>
 
-          <div className="terminal-spacer"></div>
+          {/* Screen content */}
+          <div className="terminal-content" data-testid="terminal-content">
+            <pre className="terminal-text">{TERMINAL_CONTENT}</pre>
 
-          <pre className="terminal-text terminal-footer">{FOOTER_CONTENT}</pre>
+            <div className="terminal-spacer"></div>
 
-          <div className="cursor-line">
-            <span className="cursor-block" data-testid="cursor-block"></span>
+            <pre className="terminal-text terminal-footer">{FOOTER_CONTENT}</pre>
+
+            <div className="cursor-line">
+              <span className="cursor-block" data-testid="cursor-block"></span>
+            </div>
           </div>
+
+          {/* Screen reflection / glare */}
+          <div className="screen-reflection"></div>
+
+          {/* RGB sub-pixel overlay */}
+          <div className="rgb-overlay"></div>
         </div>
 
-        {/* Screen reflection / glare */}
-        <div className="screen-reflection"></div>
-
-        {/* RGB sub-pixel overlay */}
-        <div className="rgb-overlay"></div>
+        {/* Power LED */}
+        <div className="power-led" data-testid="power-led">
+          <div className={`led-light ${powerOn ? "led-on" : ""}`}></div>
+        </div>
       </div>
     </div>
   );

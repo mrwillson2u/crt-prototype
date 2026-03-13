@@ -2,41 +2,153 @@
    CRT RETRO TERMINAL - STYLES
    ============================================ */
 
-/* --- CRT Monitor Container --- */
+/* --- CRT Monitor Container (viewport) --- */
 .crt-monitor {
   position: fixed;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #020202;
+  background: #0a0908;
   overflow: hidden;
 }
 
-/* --- CRT Screen (the glass tube) --- */
+/* ============================================
+   MONITOR BODY — the physical beige housing
+   ============================================ */
+.monitor-body {
+  position: relative;
+  width: 90vw;
+  max-width: 1400px;
+  height: 88vh;
+  /* Dingy aged beige — yellowed 80s computer plastic */
+  background: #bfae8e;
+  border-radius: 18px;
+  /* Padding = bezel width around the screen */
+  padding: 32px 36px 42px 36px;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+
+  /* 3D plastic housing — top-lit bevel */
+  box-shadow:
+    /* Top edge highlight (light hitting from above) */
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 2px 4px 0 rgba(255, 255, 255, 0.08),
+    /* Left edge subtle highlight */
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.1),
+    /* Bottom edge shadow */
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
+    inset 0 -3px 6px 0 rgba(0, 0, 0, 0.08),
+    /* Right edge shadow */
+    inset -1px 0 0 0 rgba(0, 0, 0, 0.1),
+    /* Monitor sitting on surface — drop shadow */
+    0 12px 50px rgba(0, 0, 0, 0.6),
+    0 4px 15px rgba(0, 0, 0, 0.4),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+
+  /* Subtle aged plastic texture — micro horizontal grain */
+  background-image:
+    /* Very subtle horizontal striations like injection-molded plastic */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(0, 0, 0, 0.015) 3px,
+      rgba(0, 0, 0, 0.015) 4px
+    ),
+    /* Slight color variation — aged unevenly */
+    radial-gradient(
+      ellipse at 35% 25%,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 65% 75%,
+      rgba(0, 0, 0, 0.04) 0%,
+      transparent 50%
+    );
+}
+
+/* --- Curved inner bezel edge — the concave ring where plastic meets glass --- */
+.bezel-inner-curve {
+  position: absolute;
+  /* Sits just inside the bezel, right around the screen area */
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  bottom: 30px;
+  border-radius: 22px;
+  z-index: 30;
+  pointer-events: none;
+
+  /* The concave curved edge effect:
+     - Dark shadow on inner edge (plastic curves away from you into the recess)
+     - Subtle highlight on outer lip (top of the curve catches light)
+  */
+  box-shadow:
+    /* Deep inner shadow — the curve going DOWN into the screen recess */
+    inset 0 0 22px 8px rgba(0, 0, 0, 0.6),
+    inset 0 5px 15px 3px rgba(0, 0, 0, 0.4),
+    inset 0 -3px 10px 3px rgba(0, 0, 0, 0.25),
+    inset 5px 0 12px 3px rgba(0, 0, 0, 0.25),
+    inset -5px 0 12px 3px rgba(0, 0, 0, 0.25),
+    /* Outer lip highlight — where the flat bezel starts curving */
+    0 -1px 1px rgba(255, 255, 255, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Power LED indicator --- */
+.power-led {
+  position: absolute;
+  bottom: 14px;
+  right: 50px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 31;
+}
+
+.led-light {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2a2520;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.led-light.led-on {
+  background: #33ff33;
+  box-shadow:
+    0 0 4px rgba(51, 255, 51, 0.8),
+    0 0 10px rgba(51, 255, 51, 0.4),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ============================================
+   CRT SCREEN — the glass tube
+   ============================================ */
 .crt-screen {
   position: relative;
-  width: 92vw;
-  height: 90vh;
-  max-width: 1400px;
+  width: 100%;
+  height: 100%;
   background: #040804;
-  /* Strong border-radius for CRT glass curvature */
-  border-radius: 30px;
+  /* Rounded glass edges — enhances barrel distortion */
+  border-radius: 16px;
   overflow: hidden;
-  /* Barrel distortion illusion via heavy inset shadows */
+
+  /* Glass + barrel distortion depth */
   box-shadow:
-    /* Primary barrel distortion depth — darkens edges aggressively */
-    inset 0 0 150px 60px rgba(0, 0, 0, 0.75),
-    inset 0 0 250px 100px rgba(0, 0, 0, 0.45),
+    /* Deep inset shadows for barrel distortion center-bulge illusion */
+    inset 0 0 150px 60px rgba(0, 0, 0, 0.7),
+    inset 0 0 250px 100px rgba(0, 0, 0, 0.4),
     inset 0 0 60px 10px rgba(0, 0, 0, 0.5),
-    /* Outer phosphor glow bleeding from the screen */
-    0 0 50px 4px rgba(51, 255, 51, 0.07),
-    0 0 150px 30px rgba(51, 255, 51, 0.03),
-    /* CRT bezel layers */
-    0 0 0 4px #0d0d0d,
-    0 0 0 6px #080808,
-    0 0 0 10px #050505,
-    0 4px 30px 10px rgba(0, 0, 0, 0.9);
+    /* Glass edge — dark ring where glass meets bezel */
+    0 0 0 2px #0e0c0a,
+    0 0 0 3px #1a1714;
+
   animation: screenFlicker 8s infinite;
   transition: opacity 0.8s ease-in, filter 0.8s ease-in;
 }
@@ -52,7 +164,27 @@
   animation: powerOn 0.6s ease-out forwards, screenFlicker 8s infinite 0.6s;
 }
 
-/* --- Scanlines Overlay --- */
+/* --- Screen phosphor background glow --- */
+.crt-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 60% 55% at 50% 45%,
+    rgba(20, 60, 20, 0.15) 0%,
+    rgba(10, 30, 10, 0.08) 40%,
+    transparent 70%
+  );
+}
+
+
+/* ============================================
+   SCREEN OVERLAYS
+   ============================================ */
+
+/* --- Scanlines --- */
 .scanlines {
   position: absolute;
   inset: 0;
@@ -93,7 +225,6 @@
   inset: 0;
   z-index: 22;
   pointer-events: none;
-  /* Heavy vignette to enhance barrel distortion curvature feel */
   background: radial-gradient(
     ellipse 78% 74% at 50% 50%,
     transparent 40%,
@@ -111,8 +242,8 @@
   inset: 0;
   z-index: 25;
   pointer-events: none;
-  /* Curved glass reflection — arc of light across the screen */
   background:
+    /* Primary arc of reflected light on curved glass */
     linear-gradient(
       125deg,
       rgba(255, 255, 255, 0.04) 0%,
@@ -120,7 +251,6 @@
       transparent 35%,
       transparent 100%
     ),
-    /* Secondary subtle bottom-right reflection */
     linear-gradient(
       305deg,
       rgba(255, 255, 255, 0.015) 0%,
@@ -148,29 +278,16 @@
   opacity: 0.5;
 }
 
-/* --- Screen phosphor background glow --- */
-.crt-screen::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  /* Radial glow simulating phosphor illumination from center */
-  background: radial-gradient(
-    ellipse 60% 55% at 50% 45%,
-    rgba(20, 60, 20, 0.15) 0%,
-    rgba(10, 30, 10, 0.08) 40%,
-    transparent 70%
-  );
-}
 
-/* --- Terminal Content --- */
+/* ============================================
+   TERMINAL CONTENT
+   ============================================ */
 .terminal-content {
   position: relative;
   z-index: 10;
   width: 100%;
   height: 100%;
-  padding: 60px 50px;
+  padding: 50px 40px;
   box-sizing: border-box;
   overflow-y: auto;
   overflow-x: hidden;
@@ -178,7 +295,6 @@
   flex-direction: column;
 }
 
-/* Hide scrollbar but keep functionality */
 .terminal-content::-webkit-scrollbar {
   width: 0;
   background: transparent;
@@ -193,13 +309,13 @@
   font-weight: 400;
   white-space: pre;
   margin: 0;
-  /* Multi-layer phosphor glow for authentic CRT bloom */
+  /* Multi-layer phosphor glow */
   text-shadow:
     0 0 2px rgba(51, 255, 51, 1),
     0 0 6px rgba(51, 255, 51, 0.7),
     0 0 15px rgba(51, 255, 51, 0.35),
     0 0 40px rgba(51, 255, 51, 0.12),
-    /* Subtle chromatic aberration at sub-pixel level */
+    /* Chromatic aberration */
     0.5px 0 0 rgba(255, 100, 100, 0.08),
     -0.5px 0 0 rgba(100, 100, 255, 0.08);
 }
@@ -213,7 +329,10 @@
   opacity: 0.7;
 }
 
-/* --- Blinking Cursor --- */
+
+/* ============================================
+   BLINKING CURSOR
+   ============================================ */
 .cursor-line {
   margin-top: 20px;
   display: flex;
@@ -231,11 +350,11 @@
     0 0 12px rgba(51, 255, 51, 0.4);
 }
 
+
 /* ============================================
    ANIMATIONS
    ============================================ */
 
-/* Power on CRT effect */
 @keyframes powerOn {
   0% {
     opacity: 0;
@@ -265,7 +384,6 @@
   }
 }
 
-/* Subtle screen flicker - very gentle */
 @keyframes screenFlicker {
   0%, 100% { opacity: 1; }
   3% { opacity: 0.97; }
@@ -278,40 +396,43 @@
   91% { opacity: 1; }
 }
 
-/* Scanning beam moving down the screen */
 @keyframes scanBeam {
   0% { top: -6px; }
   100% { top: 100%; }
 }
 
-/* Cursor blink */
 @keyframes cursorBlink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
 
-/* Extremely subtle text jitter for analog feel */
-@keyframes textJitter {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(0.3px, 0); }
-  50% { transform: translate(0, 0.2px); }
-  75% { transform: translate(-0.2px, 0); }
-  100% { transform: translate(0, 0); }
-}
 
 /* ============================================
    RESPONSIVE
    ============================================ */
 
 @media (max-width: 1024px) {
-  .crt-screen {
+  .monitor-body {
     width: 96vw;
-    height: 92vh;
-    border-radius: 16px;
+    height: 90vh;
+    padding: 24px 26px 34px 26px;
+    border-radius: 14px;
+  }
+
+  .bezel-inner-curve {
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    bottom: 22px;
+    border-radius: 18px;
+  }
+
+  .crt-screen {
+    border-radius: 14px;
   }
 
   .terminal-content {
-    padding: 40px 30px;
+    padding: 35px 25px;
   }
 
   .terminal-text {
@@ -320,17 +441,35 @@
 }
 
 @media (max-width: 768px) {
-  .crt-screen {
+  .monitor-body {
     width: 100vw;
     height: 100vh;
+    padding: 16px 14px 24px 14px;
     border-radius: 0;
   }
 
+  .bezel-inner-curve {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 16px;
+    border-radius: 12px;
+  }
+
+  .crt-screen {
+    border-radius: 10px;
+  }
+
   .terminal-content {
-    padding: 30px 15px;
+    padding: 20px 12px;
   }
 
   .terminal-text {
     font-size: clamp(5px, 1.8vw, 11px);
+  }
+
+  .power-led {
+    bottom: 8px;
+    right: 20px;
   }
 }
