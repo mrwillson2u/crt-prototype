@@ -21,8 +21,6 @@
   width: 90vw;
   max-width: 1400px;
   height: 88vh;
-  /* Dingy aged beige — yellowed 80s computer plastic */
-  background: #bfae8e;
   border-radius: 18px;
   /* Padding = bezel width around the screen */
   padding: 32px 36px 42px 36px;
@@ -30,72 +28,101 @@
   align-items: stretch;
   justify-content: stretch;
 
-  /* 3D plastic housing — top-lit bevel */
+  /* Darker aged beige with top-lit bevel gradient */
+  background:
+    /* Primary bevel: lighter top-left → darker bottom-right */
+    linear-gradient(
+      168deg,
+      #a89878 0%,
+      #9a8a6e 18%,
+      #8e7e62 45%,
+      #847458 70%,
+      #7a6c50 100%
+    );
+
+  /* 3D plastic housing */
   box-shadow:
-    /* Top edge highlight (light hitting from above) */
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-    inset 0 2px 4px 0 rgba(255, 255, 255, 0.08),
-    /* Left edge subtle highlight */
-    inset 1px 0 0 0 rgba(255, 255, 255, 0.1),
-    /* Bottom edge shadow */
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
-    inset 0 -3px 6px 0 rgba(0, 0, 0, 0.08),
-    /* Right edge shadow */
-    inset -1px 0 0 0 rgba(0, 0, 0, 0.1),
-    /* Monitor sitting on surface — drop shadow */
+    /* Top edge highlight */
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 2px 6px 0 rgba(255, 255, 255, 0.06),
+    /* Left edge highlight */
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.08),
+    /* Bottom edge dark */
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.25),
+    inset 0 -4px 8px 0 rgba(0, 0, 0, 0.1),
+    /* Right edge dark */
+    inset -1px 0 0 0 rgba(0, 0, 0, 0.15),
+    /* Drop shadow */
     0 12px 50px rgba(0, 0, 0, 0.6),
     0 4px 15px rgba(0, 0, 0, 0.4),
     0 1px 4px rgba(0, 0, 0, 0.3);
+}
 
-  /* Subtle aged plastic texture — micro horizontal grain */
-  background-image:
-    /* Very subtle horizontal striations like injection-molded plastic */
+/* Aged plastic texture overlay */
+.monitor-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    /* Micro horizontal grain — injection-molded plastic */
     repeating-linear-gradient(
       0deg,
       transparent 0px,
-      transparent 3px,
-      rgba(0, 0, 0, 0.015) 3px,
-      rgba(0, 0, 0, 0.015) 4px
+      transparent 2px,
+      rgba(0, 0, 0, 0.025) 2px,
+      rgba(0, 0, 0, 0.025) 3px
     ),
-    /* Slight color variation — aged unevenly */
-    radial-gradient(
-      ellipse at 35% 25%,
-      rgba(255, 255, 255, 0.04) 0%,
-      transparent 50%
+    /* Vertical cross-grain */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 4px,
+      rgba(0, 0, 0, 0.012) 4px,
+      rgba(0, 0, 0, 0.012) 5px
     ),
+    /* Yellowed aging patch — top left */
     radial-gradient(
-      ellipse at 65% 75%,
-      rgba(0, 0, 0, 0.04) 0%,
-      transparent 50%
+      ellipse at 25% 15%,
+      rgba(160, 140, 80, 0.08) 0%,
+      transparent 45%
+    ),
+    /* Darker wear — bottom right */
+    radial-gradient(
+      ellipse at 78% 82%,
+      rgba(40, 30, 15, 0.07) 0%,
+      transparent 40%
+    ),
+    /* Slight grime near screen edges */
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(30, 25, 15, 0.04) 30%,
+      transparent 65%
     );
 }
 
-/* --- Curved inner bezel edge — the concave ring where plastic meets glass --- */
-.bezel-inner-curve {
+/* --- Dark bevel ring behind the glass — creates depth at screen edges --- */
+.bezel-inner-bevel {
   position: absolute;
-  /* Sits just inside the bezel, right around the screen area */
-  top: 20px;
-  left: 24px;
-  right: 24px;
-  bottom: 30px;
-  border-radius: 22px;
-  z-index: 30;
+  /* Extends slightly into the bezel padding area */
+  top: 18px;
+  left: 22px;
+  right: 22px;
+  bottom: 28px;
+  z-index: 5;
   pointer-events: none;
-
-  /* The concave curved edge effect:
-     - Dark shadow on inner edge (plastic curves away from you into the recess)
-     - Subtle highlight on outer lip (top of the curve catches light)
-  */
-  box-shadow:
-    /* Deep inner shadow — the curve going DOWN into the screen recess */
-    inset 0 0 22px 8px rgba(0, 0, 0, 0.6),
-    inset 0 5px 15px 3px rgba(0, 0, 0, 0.4),
-    inset 0 -3px 10px 3px rgba(0, 0, 0, 0.25),
-    inset 5px 0 12px 3px rgba(0, 0, 0, 0.25),
-    inset -5px 0 12px 3px rgba(0, 0, 0, 0.25),
-    /* Outer lip highlight — where the flat bezel starts curving */
-    0 -1px 1px rgba(255, 255, 255, 0.1),
-    0 1px 2px rgba(0, 0, 0, 0.2);
+  /* Barrel-clipped to match the curved screen shape */
+  clip-path: url(#crt-barrel-bevel);
+  /* Dark gradient ring visible around the screen */
+  background:
+    radial-gradient(
+      ellipse 90% 88% at 50% 50%,
+      #1a1510 0%,
+      #0e0b08 60%,
+      #050403 100%
+    );
 }
 
 /* --- Power LED indicator --- */
@@ -135,19 +162,16 @@
   width: 100%;
   height: 100%;
   background: #040804;
-  /* Rounded glass edges — enhances barrel distortion */
-  border-radius: 16px;
   overflow: hidden;
+  /* Must sit above bezel-inner-bevel (z-index: 5) */
+  z-index: 10;
+  /* BARREL-SHAPED screen — edges bow outward like real CRT glass */
+  clip-path: url(#crt-barrel);
 
-  /* Glass + barrel distortion depth */
+  /* Glass + barrel distortion depth (lighter for content visibility) */
   box-shadow:
-    /* Deep inset shadows for barrel distortion center-bulge illusion */
-    inset 0 0 150px 60px rgba(0, 0, 0, 0.7),
-    inset 0 0 250px 100px rgba(0, 0, 0, 0.4),
-    inset 0 0 60px 10px rgba(0, 0, 0, 0.5),
-    /* Glass edge — dark ring where glass meets bezel */
-    0 0 0 2px #0e0c0a,
-    0 0 0 3px #1a1714;
+    inset 0 0 80px 30px rgba(0, 0, 0, 0.5),
+    inset 0 0 150px 60px rgba(0, 0, 0, 0.25);
 
   animation: screenFlicker 8s infinite;
   transition: opacity 0.8s ease-in, filter 0.8s ease-in;
@@ -226,14 +250,13 @@
   z-index: 22;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 78% 74% at 50% 50%,
-    transparent 40%,
-    rgba(0, 0, 0, 0.25) 55%,
-    rgba(0, 0, 0, 0.55) 70%,
-    rgba(0, 0, 0, 0.85) 85%,
-    rgba(0, 0, 0, 0.98) 100%
+    ellipse 80% 76% at 50% 50%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.2) 60%,
+    rgba(0, 0, 0, 0.45) 75%,
+    rgba(0, 0, 0, 0.75) 90%,
+    rgba(0, 0, 0, 0.92) 100%
   );
-  border-radius: inherit;
 }
 
 /* --- Screen Reflection / Glare --- */
@@ -419,16 +442,11 @@
     border-radius: 14px;
   }
 
-  .bezel-inner-curve {
+  .bezel-inner-bevel {
     top: 14px;
     left: 16px;
     right: 16px;
     bottom: 22px;
-    border-radius: 18px;
-  }
-
-  .crt-screen {
-    border-radius: 14px;
   }
 
   .terminal-content {
@@ -448,16 +466,11 @@
     border-radius: 0;
   }
 
-  .bezel-inner-curve {
+  .bezel-inner-bevel {
     top: 8px;
     left: 8px;
     right: 8px;
     bottom: 16px;
-    border-radius: 12px;
-  }
-
-  .crt-screen {
-    border-radius: 10px;
   }
 
   .terminal-content {

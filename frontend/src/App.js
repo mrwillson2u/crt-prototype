@@ -30,12 +30,26 @@ function CRTScreen() {
 
   return (
     <div className="crt-monitor" data-testid="crt-monitor">
+      {/* SVG clip-paths for barrel-curved screen shape */}
+      <svg width="0" height="0" style={{ position: 'absolute' }}>
+        <defs>
+          {/* Barrel shape for the glass screen — edges bow outward */}
+          <clipPath id="crt-barrel" clipPathUnits="objectBoundingBox">
+            <path d="M 0.025,0.05 Q 0.5,0.0 0.975,0.05 Q 1.0,0.5 0.975,0.95 Q 0.5,1.0 0.025,0.95 Q 0.0,0.5 0.025,0.05 Z" />
+          </clipPath>
+          {/* Slightly larger barrel for the bevel ring */}
+          <clipPath id="crt-barrel-bevel" clipPathUnits="objectBoundingBox">
+            <path d="M 0.012,0.025 Q 0.5,0.0 0.988,0.025 Q 1.0,0.5 0.988,0.975 Q 0.5,1.0 0.012,0.975 Q 0.0,0.5 0.012,0.025 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
       {/* Physical monitor housing */}
       <div className="monitor-body" data-testid="monitor-body">
-        {/* Curved inner bezel edge */}
-        <div className="bezel-inner-curve"></div>
+        {/* Dark bevel ring — sits behind the glass, barrel-clipped */}
+        <div className="bezel-inner-bevel"></div>
 
-        {/* The glass screen */}
+        {/* The glass screen — barrel-clipped */}
         <div className={`crt-screen ${powerOn ? "powered-on" : "powered-off"}`} data-testid="crt-screen">
           {/* Scanline overlay */}
           <div className="scanlines" data-testid="scanlines"></div>
