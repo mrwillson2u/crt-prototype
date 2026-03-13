@@ -45,3 +45,12 @@ Creative developer / retro computing enthusiast who wants an authentic CRT displ
 - Sound effects (CRT hum, key clicks)
 - Multiple "screens" / pages with navigation
 - Embeddable widget version (iframe/web component)
+
+## Iteration 2 — Monitor Bezel Frame (Feb 2026)
+- [x] Dingy beige plastic monitor housing (#bfae8e)
+- [x] Curved inner bezel edges (concave shadows creating depth illusion)
+- [x] 3D plastic texture with top-lit bevel highlight/shadow
+- [x] Green power LED indicator in bottom-right of bezel
+- [x] Glass-to-bezel dark ring transition
+- [x] Responsive bezel scaling for tablet and mobile
+- [x] 100% test pass rate
