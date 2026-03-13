@@ -54,3 +54,12 @@ Creative developer / retro computing enthusiast who wants an authentic CRT displ
 - [x] Glass-to-bezel dark ring transition
 - [x] Responsive bezel scaling for tablet and mobile
 - [x] 100% test pass rate
+
+## Iteration 3 — Barrel-Curved Edges + Aged Bezel (Feb 2026)
+- [x] SVG clip-path barrel shape for screen edges (edges bow outward, not just rounded corners)
+- [x] Two clip-paths: crt-barrel (screen) and crt-barrel-bevel (larger, for dark bevel ring)
+- [x] Darker aged beige bezel (#a89878→#7a6c50 gradient, top-lit bevel)
+- [x] Plastic aging texture: micro grain, yellowed patches, darker wear spots
+- [x] Dark bevel ring between bezel and glass (thickest at corners, thinnest at edge midpoints)
+- [x] Proper z-index layering: bevel(5) < screen(10) < overlays(20+)
+- [x] 100% test pass rate
