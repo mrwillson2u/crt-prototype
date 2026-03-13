@@ -33,13 +33,13 @@ function CRTScreen() {
       {/* SVG clip-paths for barrel-curved screen shape */}
       <svg width="0" height="0" style={{ position: 'absolute' }}>
         <defs>
-          {/* Barrel shape for the glass screen — edges bow outward, rounded corners */}
+          {/* Barrel shape for the glass screen — edges bow outward, small rounded corners */}
           <clipPath id="crt-barrel" clipPathUnits="objectBoundingBox">
-            <path d="M 0.02,0.10 Q 0.005,0.5 0.02,0.90 C 0.02,0.95 0.04,0.975 0.06,0.975 Q 0.5,0.998 0.94,0.975 C 0.96,0.975 0.98,0.95 0.98,0.90 Q 0.995,0.5 0.98,0.10 C 0.98,0.05 0.96,0.025 0.94,0.025 Q 0.5,0.002 0.06,0.025 C 0.04,0.025 0.02,0.05 0.02,0.10 Z" />
+            <path d="M 0.02,0.06 Q 0.005,0.5 0.02,0.94 C 0.02,0.96 0.03,0.975 0.04,0.975 Q 0.5,0.998 0.96,0.975 C 0.97,0.975 0.98,0.96 0.98,0.94 Q 0.995,0.5 0.98,0.06 C 0.98,0.04 0.97,0.025 0.96,0.025 Q 0.5,0.002 0.04,0.025 C 0.03,0.025 0.02,0.04 0.02,0.06 Z" />
           </clipPath>
           {/* Slightly larger barrel for the bevel ring */}
           <clipPath id="crt-barrel-bevel" clipPathUnits="objectBoundingBox">
-            <path d="M 0.01,0.06 Q 0.0,0.5 0.01,0.94 C 0.01,0.97 0.025,0.99 0.04,0.99 Q 0.5,1.0 0.96,0.99 C 0.975,0.99 0.99,0.97 0.99,0.94 Q 1.0,0.5 0.99,0.06 C 0.99,0.03 0.975,0.01 0.96,0.01 Q 0.5,0.0 0.04,0.01 C 0.025,0.01 0.01,0.03 0.01,0.06 Z" />
+            <path d="M 0.01,0.04 Q 0.0,0.5 0.01,0.96 C 0.01,0.975 0.02,0.99 0.03,0.99 Q 0.5,1.0 0.97,0.99 C 0.98,0.99 0.99,0.975 0.99,0.96 Q 1.0,0.5 0.99,0.04 C 0.99,0.025 0.98,0.01 0.97,0.01 Q 0.5,0.0 0.03,0.01 C 0.02,0.01 0.01,0.025 0.01,0.04 Z" />
           </clipPath>
         </defs>
       </svg>
